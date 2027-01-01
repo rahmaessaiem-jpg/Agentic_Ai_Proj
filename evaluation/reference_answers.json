@@ -1,0 +1,70 @@
+[
+  {
+    "id": 1,
+    "question": "How can short-form videos affect attention?",
+    "expected_points": [
+      "Explain the relationship between short-form video use and attention.",
+      "Include relevant findings from the studies.",
+      "Mention any limitations in the evidence."
+    ],
+    "sources": [
+      {
+        "document": "Scroll immersion and short-form video use_ Predictors of attention, memory, and fatigue among Saudi social media users.pdf",
+        "pages": ["2", "3", "4", "8", "9", "10"]
+      },
+      {
+        "document": "RizwanShaheer.pdf",
+        "pages": ["20", "21", "22", "24", "25", "29", "30", "31"]
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "question": "What does the research say about short-form videos and memory retrieval?",
+    "expected_points": [
+      "Explain the reported relationship between short-form videos and memory retrieval.",
+      "Include relevant findings about neural activity or connectivity.",
+      "Avoid claims not supported by the research."
+    ],
+    "sources": [
+      {
+        "document": "Fragmented learning from short videos modulates neural activity and connectivity during memory retrieval.pdf",
+        "pages": ["1", "2", "3", "4", "5"]
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "question": "What is the role of context switching in fragmented video consumption?",
+    "expected_points": [
+      "Explain context switching in short-form video consumption.",
+      "Describe its potential relationship with attention and cognitive processing.",
+      "Include supporting research findings."
+    ],
+    "sources": [
+      {
+        "document": "Fragmented learning from short videos modulates neural activity and connectivity during memory retrieval.pdf",
+        "pages": ["1", "2"]
+      },
+      {
+        "document": "Scroll immersion and short-form video use_ Predictors of attention, memory, and fatigue among Saudi social media users.pdf",
+        "pages": ["14"]
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "question": "What limitations should be considered when studying the cognitive effects of short-form videos?",
+    "expected_points": [
+      "Identify limitations mentioned by the studies.",
+      "Distinguish correlation from causation where relevant.",
+      "Mention methodological limitations and research gaps."
+    ],
+    "sources": [
+      {
+        "document": "Taming the endless scroll.pdf",
+        "pages": ["3", "4", "13"]
+      }
+    ]
+  }
+]

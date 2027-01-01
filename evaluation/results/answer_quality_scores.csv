@@ -1,0 +1,9 @@
+question_id,system,accuracy_0_5,relevance_0_5,completeness_0_5,grounding_0_5,scientific_caution_0_5,total_25,evaluation_comment
+1,Classical RAG,3,5,4,3,2,17,"Includes relevant attention claims, but the seven-second claim and causal wording need stronger support."
+1,Agentic RAG,4,5,3,5,5,22,Grounded in two retrieved passages and clearly states evidence limitations; coverage is cautious but limited.
+2,Classical RAG,4,5,4,4,3,20,"Addresses neural patterns and shallow information, but combines findings without fully separating evidence strength."
+2,Agentic RAG,5,5,3,5,5,23,Accurately limits its claims to the retrieved abstract excerpt; lacks detail because retrieval is limited.
+3,Classical RAG,4,5,5,4,3,21,"Detailed and relevant, but some claims about event boundaries and semantic integration require source-level checking."
+3,Agentic RAG,5,5,4,5,5,24,Strong grounding and explicit boundaries around what the documents do not establish.
+4,Classical RAG,1,1,0,1,3,6,Fails to answer despite retrieved passages that contain potentially relevant material.
+4,Agentic RAG,3,5,4,3,3,18,"Covers several relevant concerns, but some interpretations go beyond the short retrieved excerpts."

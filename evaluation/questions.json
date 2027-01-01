@@ -1,0 +1,70 @@
+
+[
+  {
+    "id": 1,
+    "question": "How can short-form videos affect attention?",
+    "category": "documents",
+    "expected_points": [
+      "Frequent and prolonged use is associated with greater self-reported attention difficulties.",
+      "Usage frequency and duration predicted perceived attention difficulties (β = 0.53, p < .01).",
+      "Scroll immersion predicted attention difficulties (β = 0.38, p < .01).",
+      "Rapidly changing content and habitual task switching may make sustained attention more difficult.",
+      "The findings show associations, not proof of causation."
+    ]
+  },
+  {
+    "id": 2,
+    "question": "What does the research say about short-form videos and memory retrieval?",
+    "category": "documents",
+    "expected_points": [
+      "Frequent use and longer viewing duration were associated with perceived working-memory disruption (β = 0.41, p < .01).",
+      "Scroll immersion was associated with working-memory disruption (β = 0.22, p < .01).",
+      "Rapid exposure to unrelated content may interrupt encoding and retention.",
+      "Research reviews report associations between heavier short-video use and lower working-memory performance.",
+      "Evidence is limited by self-reported and cross-sectional studies."
+    ]
+  },
+  {
+    "id": 3,
+    "question": "What is the role of context switching in fragmented video consumption?",
+    "category": "documents",
+    "expected_points": [
+      "Rapid transitions between unrelated videos may interrupt attention and information processing.",
+      "Context switching can affect prospective memory, which involves remembering intended actions.",
+      "Chiossi et al. (2023) investigated short-form videos and prospective memory.",
+      "The answer should avoid claiming that every context switch causes memory impairment."
+    ]
+  },
+  {
+    "id": 4,
+    "question": "What limitations should be considered when studying the cognitive effects of short-form videos?",
+    "category": "documents",
+    "expected_points": [
+      "Cross-sectional designs limit causal conclusions.",
+      "Many studies rely on self-reported attention, memory, and screen-time measurements.",
+      "Some studies use geographically concentrated or non-representative samples.",
+      "Definitions and measurements of excessive short-video use vary.",
+      "Longitudinal studies, objective cognitive tests, and device-based exposure measurements are needed."
+    ]
+  },
+  {
+    "id": 5,
+    "question": "Calculate the average viewing duration by video category.",
+    "category": "sql"
+  },
+  {
+    "id": 6,
+    "question": "Which video category has the highest average self-reported attention score?",
+    "category": "sql"
+  },
+  {
+    "id": 7,
+    "question": "Find recent scientific research about short-form videos and attention.",
+    "category": "web"
+  },
+  {
+    "id": 8,
+    "question": "Compare the findings about memory in my documents with recent online research.",
+    "category": "combined"
+  }
+]

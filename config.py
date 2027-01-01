@@ -1,18 +1,46 @@
+
 import os
-#specify the directory where the PDF files are stored
+from dotenv import load_dotenv
+
+# Load environment variables from .env
+load_dotenv()
+
+# ==========================================
+# DOCUMENT CONFIGURATION (EXISTING RAG)
+# ==========================================
+
 CORPUS_DIR = "./corpus"
-#the file paths for the vector store and the chunks metadata
+
 VECTORS_PATH = "vectors.npy"
-#file storing the actual text fragments along with their metadata 
 CHUNKS_PATH = "chunks.json"
+
 MIN_SCORE = 0.3
-# Tells the text splitter to divide large PDF pages into smaller parts
 CHUNK_SIZE = 500
-#specify the overlap between consecutive chunks to maintain context
 CHUNK_OVERLAP = 50
-#retrieve top 3 most similar text chunks
 TOP_K = 3
 
 EMBEDDING_MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
+
+
+# ==========================================
+# LLM CONFIGURATION
+# ==========================================
+
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
+
+# Keep your existing Groq model
 LLM_MODEL = "openai/gpt-oss-20b"
+
+
+# ==========================================
+# WEB SEARCH CONFIGURATION
+# ==========================================
+
+TAVILY_API_KEY = os.getenv("TAVILY_API_KEY")
+
+
+# ==========================================
+# DATABASE CONFIGURATION
+# ==========================================
+
+DATABASE_PATH = "./database/agentic_rag.db"

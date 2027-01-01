@@ -1,0 +1,9 @@
+question_id,question,system,accuracy,relevance,completeness,grounding,scientific_caution,total_score,comments
+1,How can short-form videos affect attention?,Classical RAG,,,,,,,
+1,How can short-form videos affect attention?,Agentic RAG,,,,,,,
+2,What does the research say about short-form videos and memory retrieval?,Classical RAG,,,,,,,
+2,What does the research say about short-form videos and memory retrieval?,Agentic RAG,,,,,,,
+3,What is the role of context switching in fragmented video consumption?,Classical RAG,,,,,,,
+3,What is the role of context switching in fragmented video consumption?,Agentic RAG,,,,,,,
+4,What limitations should be considered when studying the cognitive effects of short-form videos?,Classical RAG,,,,,,,
+4,What limitations should be considered when studying the cognitive effects of short-form videos?,Agentic RAG,,,,,,,

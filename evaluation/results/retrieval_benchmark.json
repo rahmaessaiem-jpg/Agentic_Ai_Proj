@@ -1,0 +1,62 @@
+[
+    {
+        "question_id": 1,
+        "question": "How can short-form videos affect attention?",
+        "average_retrieval_time": 0.0059,
+        "retrieved_chunks": 3,
+        "similarity_scores": [
+            0.7663,
+            0.765,
+            0.7575
+        ],
+        "sources": [
+            "RizwanShaheer.pdf"
+        ]
+    },
+    {
+        "question_id": 2,
+        "question": "What does the research say about short-form videos and memory retrieval?",
+        "average_retrieval_time": 0.0055,
+        "retrieved_chunks": 3,
+        "similarity_scores": [
+            0.7735,
+            0.7575,
+            0.7239
+        ],
+        "sources": [
+            "RizwanShaheer.pdf",
+            "Fragmented learning from short videos modulates neural activity and connectivity during memory retrieval.pdf"
+        ]
+    },
+    {
+        "question_id": 3,
+        "question": "What is the role of context switching in fragmented video consumption?",
+        "average_retrieval_time": 0.0054,
+        "retrieved_chunks": 3,
+        "similarity_scores": [
+            0.6481,
+            0.6015,
+            0.5898
+        ],
+        "sources": [
+            "Taming the endless scroll.pdf",
+            "Fragmented learning from short videos modulates neural activity and connectivity during memory retrieval.pdf"
+        ]
+    },
+    {
+        "question_id": 4,
+        "question": "What limitations should be considered when studying the cognitive effects of short-form videos?",
+        "average_retrieval_time": 0.008,
+        "retrieved_chunks": 3,
+        "similarity_scores": [
+            0.7532,
+            0.7358,
+            0.7339
+        ],
+        "sources": [
+            "Scroll immersion and short-form video use_ Predictors of attention, memory, and fatigue among Saudi social media users.pdf",
+            "RizwanShaheer.pdf",
+            "Fragmented learning from short videos modulates neural activity and connectivity during memory retrieval.pdf"
+        ]
+    }
+]

@@ -1,123 +1,174 @@
 # RAG Mini-Project: Impact of Short-Form Media on the Brain
 
 ## Description
-A RAG (Retrieval-Augmented Generation) document assistant built with Python and Streamlit. It answers questions about research papers on the effects of short-form video consumption on attention, memory and cognitive function.
 
-Answers are grounded in the provided corpus and come with their sources (document name and page number). When the corpus does not contain the answer, the assistant says so.
+A Retrieval-Augmented Generation (RAG) assistant built with Python and Streamlit. It answers questions about research papers studying the effects of short-form videos on attention, memory, and cognitive function.
 
----
+The assistant retrieves relevant passages from a collection of PDF documents and generates answers based on the retrieved information. Each answer includes the document name and page number. If the information is not available in the corpus, the assistant indicates that it cannot find the answer.
 
 ## Features
-- **Loading & parsing**: extracts and cleans text from PDFs with PyMuPDF.
-- **Chunking & metadata**: splits text into 500-character chunks (50 overlap) with LangChain, keeping `source` and `page` for each chunk.
-- **Embeddings**: dense vectors computed with Sentence Transformers (`all-MiniLM-L6-v2`, 384 dimensions).
-- **Indexing & retrieval**: vectors stored with NumPy (`vectors.npy` + `chunks.json`), top-k search by cosine similarity.
-- **Grounded generation**: Groq API, model set in `config.py`, temperature 0.0. The prompt forces answers from the retrieved passages only, with source and page citations.
-- **Insufficient information handling**: if the best similarity score is below `MIN_SCORE`, the LLM is not called and the assistant replies that the information is not in the corpus. The prompt also instructs the LLM to say so when the passages do not answer the question.
-- **Streamlit interface**: chat UI, session history, and a diagnostic sidebar showing the retrieved chunks with their scores.
 
----
+- **PDF Processing:** Extracts and cleans text from PDF documents using PyMuPDF.
+- **Text Chunking:** Splits documents into 500-character chunks with a 50-character overlap, while preserving source and page metadata.
+- **Embeddings:** Uses Sentence Transformers (`all-MiniLM-L6-v2`) to generate 384-dimensional embeddings.
+- **Vector Indexing:** Stores embeddings using NumPy in `vectors.npy`, with text and metadata stored in `chunks.json`.
+- **Semantic Retrieval:** Retrieves the three most relevant chunks using cosine similarity.
+- **Grounded Answer Generation:** Uses the Groq API to generate answers based on retrieved passages only.
+- **Source Citations:** Displays document names and page numbers used to generate answers.
+- **Insufficient Information Handling:** If the best similarity score is below the configured threshold, the assistant indicates that the information was not found.
+- **Streamlit Interface:** Provides a chat interface, conversation history, and a sidebar displaying retrieved passages and similarity scores.
 
 ## Project Structure
 
 ```text
-RAG_proj/
-├── corpus/            # PDF source documents
-├── app.py             # Streamlit interface
-├── ingestion.py       # PDF loading/cleaning, then builds the index (run once)
-├── indexing.py        # Chunking, embeddings, vector store creation
-├── retrieval.py       # Top-k cosine similarity retrieval
-├── generation.py      # Prompt construction and Groq API call
-├── config.py          # Settings (chunk size, top-k, models, threshold)
-├── requirements.txt   # Python dependencies
-├── SOURCES.md         # Links/references of the corpus documents
+RAG_Project/
+├── corpus/             # PDF research documents
+├── app.py              # Streamlit application
+├── ingestion.py        # PDF loading and text extraction
+├── indexing.py         # Chunking, embeddings and indexing
+├── retrieval.py        # Semantic search and retrieval
+├── generation.py       # Prompt construction and answer generation
+├── config.py           # Project configuration
+├── requirements.txt    # Python dependencies
+├── SOURCES.md          # Corpus references and links
+├── vectors.npy         # Generated vector index
+├── chunks.json         # Generated text chunks and metadata
 └── README.md
 ```
 
----
-
 ## Installation
 
-1. Clone the repository:
+### 1. Clone the repository
+
 ```bash
-git clone https://github.com/rahmaessaiem-jpg/RAG_Project.git
+git clone 
 cd RAG_Project
 ```
 
-2. Install the dependencies:
+### 2. Create a virtual environment (recommended)
+
+```bash
+python -m venv venv
+```
+
+Activate it:
+
+**Windows:**
+```powershell
+venv\Scripts\activate
+```
+
+**Mac/Linux:**
+```bash
+source venv/bin/activate
+```
+
+### 3. Install dependencies
+
 ```bash
 pip install -r requirements.txt
 ```
 
-3. Set your Groq API key (free at console.groq.com) as an environment variable, in the same terminal you will use to run the app. The key is never stored in the code.
+### 4. Configure the Groq API key
 
-Windows (PowerShell):
-```powershell
-$env:GROQ_API_KEY="your_groq_api_key_here"
-```
-Mac/Linux:
-```bash
-export GROQ_API_KEY="your_groq_api_key_here"
+Create an API key from [Groq Console](https://console.groq.com/).
+
+Create a `.env` file in the project root:
+
+```env
+GROQ_API_KEY=your_groq_api_key_here
 ```
 
----
+Make sure the application loads the environment variable using `python-dotenv`:
+
+```python
+from dotenv import load_dotenv
+import os
+
+load_dotenv()
+GROQ_API_KEY = os.getenv("GROQ_API_KEY")
+```
+
+Do not upload your `.env` file or expose your API key on GitHub.
 
 ## Usage
 
-1. Build the index (once, or after changing the corpus):
+### 1. Build the index
+
+Run the ingestion script:
+
 ```bash
 python ingestion.py
 ```
-This creates `vectors.npy` and `chunks.json`. (The app also builds them automatically on first launch if they are missing.)
 
-2. Launch the app:
+This extracts text from the PDFs, creates chunks and embeddings, and generates:
+
+- `vectors.npy`
+- `chunks.json`
+
+Run this step again whenever the corpus changes.
+
+### 2. Launch the application
+
 ```bash
 streamlit run app.py
 ```
-3. Open http://localhost:8501.
 
----
+### 3. Open the interface
 
-## Configuration (`config.py`)
-in config.py put your genrated key here:
-GROQ_API_KEY = os.getenv("your_key")
+Visit:
 
-| Setting | Value | Role |
+http://localhost:8501
+
+You can now ask questions about the research documents.
+
+## Configuration
+
+Project settings are defined in `config.py`.
+
+| Parameter | Value | Description |
 |---|---|---|
-| `CHUNK_SIZE` / `CHUNK_OVERLAP` | 500 / 50 | Chunking |
-| `TOP_K` | 3 | Number of retrieved chunks |
-| `MIN_SCORE` | 0.3 | Below this, answer "not in corpus" |
-| `EMBEDDING_MODEL_NAME` | all-MiniLM-L6-v2 | Embeddings |
-| `LLM_MODEL` | see config.py | Groq model |
+| `CHUNK_SIZE` | 500 | Number of characters per chunk |
+| `CHUNK_OVERLAP` | 50 | Overlap between consecutive chunks |
+| `TOP_K` | 3 | Number of chunks retrieved |
+| `MIN_SCORE` | 0.3 | Minimum similarity threshold |
+| `EMBEDDING_MODEL_NAME` | `all-MiniLM-L6-v2` | Embedding model |
+| `LLM_MODEL` | Defined in config.py | Groq language model |
 
+## Technology Stack
 
----
-
-## Technology Choices
-- **Streamlit**: fast way to build a chat interface with session state.
-- **PyMuPDF**: fast and reliable text extraction with page numbers.
-- **LangChain Text Splitters**: recursive splitting that respects sentence and paragraph boundaries.
-- **Sentence Transformers (all-MiniLM-L6-v2)**: small, free, runs locally, good for English text.
-- **NumPy vector store**: the corpus is small (a few hundred to a few thousand chunks), so exact cosine search is instant and needs no extra dependency.
-- **Groq API**: free tier and very fast inference, temperature 0.0 for deterministic, focused answers.
-
----
+| Technology | Purpose |
+|---|---|
+| Python | Main programming language |
+| Streamlit | User interface |
+| PyMuPDF | PDF text extraction |
+| LangChain | Text splitting |
+| Sentence Transformers | Text embeddings |
+| NumPy | Vector storage and similarity search |
+| Groq API | Answer generation |
 
 ## Corpus
-## Corpus
 
-| # | Document | Format | Pages | Source (download link) |
-|---|---|---|---|---|
-| 1 | Fragmented learning from short videos modulates neural activity and connectivity during memory retrieval | PDF | 8 | https://www.nature.com/articles/s41539-025-00399-y |
-| 2 | Scroll immersion and short-form video use: Predictors of attention, memory, and fatigue among Saudi social media users | PDF | 16 | https://www.sciencedirect.com/science/article/pii/S0001691825009874 |
-| 3 | Rizwan Shaheer, master's thesis on attention span dynamics in short-form social media content (Tampere University) | PDF | 75 | https://trepo.tuni.fi/bitstream/handle/10024/230651/RizwanShaheer.pdf?sequence=2 |
-| 4 | Taming the endless scroll? Short-form videos, digital routines and neurocognitive outcomes in youth: a systematic literature review | PDF | 17 | https://link.springer.com/article/10.1007/s00787-026-03083-7 |
+The project uses four research documents related to short-form video consumption and its effects on cognitive functions.
 
-All documents are publicly accessible; each PDF is stored in `corpus/` under the file name used for citations.
+| # | Document | Pages |
+|---|---|---:|
+| 1 | Fragmented Learning from Short Videos Modulates Neural Activity and Connectivity During Memory Retrieval | 8 |
+| 2 | Scroll Immersion and Short-Form Video Use: Predictors of Attention, Memory, and Fatigue Among Saudi Social Media Users | 16 |
+| 3 | Rizwan Shaheer – Master's Thesis on Attention Span Dynamics in Short-Form Social Media Content | 75 |
+| 4 | Taming the Endless Scroll? Short-Form Videos, Digital Routines and Neurocognitive Outcomes in Youth: A Systematic Literature Review | 17 |
+
+Full document links and references are available in `SOURCES.md`.
 
 ## Limitations
-- Answers depend on the quality of PDF text extraction .
-- The similarity threshold (`MIN_SCORE`) was tuned manually on a few test questions.
 
-## author
-Rahma Essaiem 5 DS Anglo
+- Answer quality depends on the quality of PDF text extraction and the retrieved passages.
+- The similarity threshold (`MIN_SCORE`) was manually configured and may not work equally well for every question.
+- The system can only answer using information available in the indexed corpus.
+- Retrieved passages may not contain enough context to support every detail in an answer.
+- The system does not replace professional scientific or medical evaluation.
+
+## Author
+
+**Rahma Essaiem**  
+5 DS Anglo

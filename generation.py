@@ -21,19 +21,33 @@ INSTRUCTIONS:
 """
     return prompt
 
-def generate_rag_answer(query: str, retrieved_chunks: list):
+def generate_rag_answer(query: str, retrieved_chunks: list, return_usage=False):
     if not retrieved_chunks:
-        return "L'information demandée n'est pas présente dans le corpus.", []
+        answer = "L'information demandée n'est pas présente dans le corpus."
+        if return_usage:
+            return answer, [], {"input_tokens": 0, "output_tokens": 0}
+        return answer, []
 
     prompt = build_augmented_prompt(query, retrieved_chunks)
     client = Groq(api_key=config.GROQ_API_KEY)
-    
+
     response = client.chat.completions.create(
         messages=[{"role": "user", "content": prompt}],
         model=config.LLM_MODEL,
         temperature=0.0
     )
-    
+
     answer_text = response.choices[0].message.content
-    sources = [f"{c['source']} (Page {c['page']})" for c in retrieved_chunks]
-    return answer_text, list(set(sources))
+    sources = list(set(
+        f"{c['source']} (Page {c['page']})"
+        for c in retrieved_chunks
+    ))
+
+    if return_usage:
+        usage = {
+            "input_tokens": response.usage.prompt_tokens,
+            "output_tokens": response.usage.completion_tokens
+        }
+        return answer_text, sources, usage
+
+    return answer_text, sources
